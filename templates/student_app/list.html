@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Student Details</h2>
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Age</th>
+            <th>Edit/Delete</th>
+        </tr>
+        {% for i in students %}
+        <tr>
+            <td>{{ i.id }}</td>
+            <td>{{ i.name }}</td>
+            <td>{{ i.email }}</td>
+            <td>{{ i.age }}</td>
+            <td>
+                <a href="/update/{{ i.id }}/">Update</a> | 
+                <a href="/delete/{{ i.id }}/" onclick="return confirm('Do you want to delete?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}
